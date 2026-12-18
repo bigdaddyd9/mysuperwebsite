@@ -60,6 +60,19 @@ section h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:50px;max-width:700px
 footer{text-align:center;padding:40px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
 .reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
 .reveal.on{opacity:1;transform:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px}
+.rocket{width:100%;max-width:380px;margin:auto;overflow:visible}
+.rocket path,.rocket line,.rocket circle,.rocket polyline{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ship{animation:fly 3s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-18px) rotate(1.5deg)}}
+.flame{animation:flick .25s steps(2) infinite;transform-origin:150px 300px}
+@keyframes flick{50%{transform:scaleY(.7)}}
+.speed line{stroke-dasharray:14 22;animation:zoom 0.9s linear infinite}
+.speed line:nth-child(2){animation-delay:-.3s}.speed line:nth-child(3){animation-delay:-.6s}
+@keyframes zoom{to{stroke-dashoffset:-72}}
+.tw{animation:twk 2s ease-in-out infinite}.tw:nth-child(2){animation-delay:-.7s}.tw:nth-child(3){animation-delay:-1.4s}
+@keyframes twk{50%{opacity:.15}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.rocket{max-width:220px}}
 @media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}}
 </style>
 </head>
@@ -73,6 +86,7 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:.9rem;border-to
 </nav>
 
 <header>
+<div class="hero"><div>
   <div class="tag">✦ Builder · Creator · Founder</div>
   <h1>Ideas into<br><span class="grad">real things.</span></h1>
   <p>I build software, AI tools, and media that serve people well. This is home base for everything I'm launching.</p>
@@ -80,6 +94,21 @@ footer{text-align:center;padding:40px;color:var(--mut);font-size:.9rem;border-to
     <a href="#ventures" class="btn pri">See what I'm building</a>
     <a href="#contact" class="btn sec">Get in touch</a>
   </div>
+</div>
+  <svg class="rocket" viewBox="0 0 300 420" aria-hidden="true">
+    <g><path class="tw" d="M40 60 l0 16 M32 68 l16 0"/><path class="tw" d="M260 120 l0 12 M254 126 l12 0"/><path class="tw" d="M60 250 l0 10 M55 255 l10 0"/></g>
+    <g class="speed"><line x1="95" y1="330" x2="95" y2="410"/><line x1="150" y1="345" x2="150" y2="420"/><line x1="205" y1="330" x2="205" y2="410"/></g>
+    <g class="ship">
+      <path d="M150 30 C190 70 200 140 195 250 L105 250 C100 140 110 70 150 30 Z"/>
+      <circle cx="150" cy="130" r="20"/>
+      <line x1="112" y1="190" x2="188" y2="190"/>
+      <path d="M105 210 L70 270 L105 255"/>
+      <path d="M195 210 L230 270 L195 255"/>
+      <path d="M125 250 L130 275 L170 275 L175 250"/>
+      <path class="flame" d="M135 280 L140 320 L150 300 L160 325 L165 280"/>
+    </g>
+  </svg>
+</div>
 </header>
 
 <section id="ventures">
