@@ -1,74 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Primitive Website</title>
-    <style>
-        /* You can add CSS styles here */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f0f0;
-            color: #333;
-        }
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 20px;
-            text-align: center;
-        }
-        nav {
-            background-color: #666;
-            padding: 10px;
-            text-align: center;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin-right: 20px;
-        }
-        nav a:hover {
-            text-decoration: underline;
-        }
-        section {
-            padding: 20px;
-            margin: 20px;
-            background-color: #fff;
-            border-radius: 5px;
-        }
-        footer {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 20px;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captain D | Builder of Ventures</title>
+<meta name="description" content="Captain D builds software, AI tools, and media ventures. Home base for Celestial City Labs and Peaces and Quiets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--txt:#ececf3;--mut:#9a9ab0;--gold:#f5c451;--vio:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+canvas#stars{position:fixed;inset:0;z-index:-2}
+.glow{position:fixed;width:60vw;height:60vw;border-radius:50%;filter:blur(120px);opacity:.25;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.g1{background:var(--vio);top:-20vw;left:-15vw}.g2{background:var(--gold);bottom:-25vw;right:-20vw;animation-delay:-9s;opacity:.15}
+@keyframes drift{to{transform:translate(8vw,6vw) scale(1.1)}}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;z-index:10;backdrop-filter:blur(14px);background:rgba(7,7,13,.55);border-bottom:1px solid var(--line)}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;color:var(--mut)}
+nav ul a:hover{color:var(--txt)}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;max-width:1200px;margin:auto}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--gold);margin-bottom:28px;width:max-content;background:var(--card)}
+header h1{font-size:clamp(2.8rem,8vw,6.5rem);font-weight:700;letter-spacing:-2px}
+.grad{background:linear-gradient(90deg,var(--gold),#ff8a5c,var(--vio),var(--cyan),var(--gold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300%}}
+header p{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:620px;margin:26px 0 40px}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{padding:14px 28px;border-radius:12px;font-weight:500;transition:.25s}
+.btn.pri{background:linear-gradient(135deg,var(--gold),#ff8a5c);color:#111}
+.btn.pri:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(245,196,81,.35)}
+.btn.sec{border:1px solid var(--line);background:var(--card)}
+.btn.sec:hover{border-color:var(--gold)}
+section{padding:110px 6vw;max-width:1200px;margin:auto}
+.eyebrow{color:var(--gold);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+section h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:50px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{position:relative;padding:36px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:.35s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--x,50%) var(--y,50%),rgba(245,196,81,.12),transparent 40%);opacity:0;transition:.3s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-6px);border-color:rgba(245,196,81,.35)}
+.icon{font-size:2.2rem;margin-bottom:20px}
+.card h3{font-size:1.5rem;margin-bottom:10px}
+.card p{color:var(--mut);margin-bottom:22px}
+.card .go{color:var(--gold);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center}
+.stat b{display:block;font-family:"Space Grotesk";font-size:3rem;color:var(--gold)}
+.stat span{color:var(--mut)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about p{color:var(--mut);margin-bottom:18px;font-size:1.08rem}
+.orb{aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--vio),var(--cyan),var(--gold));animation:spin 14s linear infinite;filter:blur(2px);opacity:.85;max-width:380px;margin:auto;width:100%;mask:radial-gradient(circle,transparent 55%,#000 56%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{text-align:center;padding:80px 40px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(245,196,81,.08))}
+.cta h2{margin:0 auto 20px}
+.cta p{color:var(--mut);margin-bottom:34px}
+footer{text-align:center;padding:40px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to My Custom Website</h1>
-    </header>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
-    <section id="home">
-        <h2>Home</h2>
-        <p>This is the home page of My Custom Website.</p>
-    </section>
-    <section id="about">
-        <h2>About Us</h2>
-        <p>This is the about page of My Custom Website.</p>
-    </section>
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <p>This is the contact page of My Custom Website.</p>
-    </section>
-    <footer>
-        <p>&copy; 2024 JTeam Website. All rights reserved.</p>
-    </footer>
+<canvas id="stars"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<nav>
+  <a href="#" class="logo">Captain<span>D</span></a>
+  <ul><li><a href="#ventures">Ventures</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header>
+  <div class="tag">✦ Builder · Creator · Founder</div>
+  <h1>Ideas into<br><span class="grad">real things.</span></h1>
+  <p>I build software, AI tools, and media that serve people well. This is home base for everything I'm launching.</p>
+  <div class="btns">
+    <a href="#ventures" class="btn pri">See what I'm building</a>
+    <a href="#contact" class="btn sec">Get in touch</a>
+  </div>
+</header>
+
+<section id="ventures">
+  <div class="eyebrow reveal">Ventures</div>
+  <h2 class="reveal">What I'm building right now</h2>
+  <div class="grid">
+    <div class="card reveal" style="grid-column:1/-1">
+      <div class="icon">🛡️</div>
+      <h3>JTeam Legacy Ventures</h3>
+      <p>The parent company behind it all. JTeam Legacy Ventures holds and grows each venture, built to serve families and last for generations.</p>
+      <span class="go">The legacy behind the brands</span>
+    </div>
+    <a class="card reveal" href="https://www.celestialcitylabs.com" target="_blank" rel="noopener">
+      <div class="icon">🏛️</div>
+      <h3>Celestial City Labs</h3>
+      <p>Software and AI tools for churches. Practical technology that helps ministries do more with less.</p>
+      <span class="go">Visit site →</span>
+    </a>
+    <a class="card reveal" href="https://www.youtube.com/@PeacesandQuiets" target="_blank" rel="noopener">
+      <div class="icon">🌙</div>
+      <h3>Peaces and Quiets</h3>
+      <p>Long-form sleep and relaxation sounds on YouTube. Hours of calm to help you rest, focus, and unwind.</p>
+      <span class="go">Watch on YouTube →</span>
+    </a>
+    <a class="card reveal" href="https://bible-replica.onrender.com" target="_blank" rel="noopener">
+      <div class="icon">📖</div>
+      <h3>Bible Replica</h3>
+      <p>A church-centered app for reading and memorizing Scripture together, with verified memory challenges and church rankings.</p>
+      <span class="go">Open the app →</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="stats">
+    <div class="stat reveal"><b>4</b><span>Ventures</span></div>
+    <div class="stat reveal"><b>AI</b><span>Built into everything</span></div>
+    <div class="stat reveal"><b>∞</b><span>Ideas in the vault</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="eyebrow reveal">About</div>
+      <h2 class="reveal" style="margin-bottom:28px">Faith, family, and building things that last.</h2>
+      <p class="reveal">I'm Captain D, an entrepreneur based in Florida. I like taking an idea from a napkin sketch to something people actually use.</p>
+      <p class="reveal">My work spans church software, AI tools, and digital media, all aimed at serving people and building a legacy.</p>
+    </div>
+    <div class="orb reveal"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta reveal">
+    <h2>Let's build something.</h2>
+    <p>Have a project, partnership, or question? Reach out.</p>
+    <a href="mailto:admin@celestialcitylabs.com" class="btn pri">Send a message</a>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Captain D. All rights reserved.</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let S=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:Math.min(220,innerWidth/6)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4,s:Math.random()*.3+.05,a:Math.random()}))}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);S.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=cv.height;p.a+=.02;cx.globalAlpha=.4+Math.sin(p.a)*.4;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+</script>
 </body>
 </html>
